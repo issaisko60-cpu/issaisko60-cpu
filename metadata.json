@@ -1,0 +1,6 @@
+{
+  "name": "Sada Zumunta",
+  "description": "Zamanance kuma hadadden dandalin sada zumunta mai kama da Facebook don musayar ra'ayi, hotuna da sharhi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
