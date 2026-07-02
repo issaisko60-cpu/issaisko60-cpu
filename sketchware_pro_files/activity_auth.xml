@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F9FA">
+
+    <!-- 1. CHECKING NETWORK VIEW (Hidden by default) -->
+    <LinearLayout
+        android:id="@+id/layout_checking_network"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:indeterminateTint="#1877F2" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Sada Zumunta"
+            android:textColor="#1877F2"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_checking_net_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Muna duba haɗin yanar gizo..."
+            android:textColor="#666666"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <!-- 2. OFFLINE VIEW (Hidden by default) -->
+    <LinearLayout
+        android:id="@+id/layout_offline"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_maxWidth="450dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:padding="24dp">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:src="@android:drawable/ic_menu_close_clear_cancel"
+                    android:tint="#D32F2F" />
+
+                <TextView
+                    android:id="@+id/tv_offline_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Babu Haɗin Intanet"
+                    android:textColor="#212121"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_offline_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Sada Zumunta yana buƙatar haɗin intanet domin gudanar da aiki. Da Allah duba saitunan intanet."
+                    android:textColor="#555555"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp" />
+
+                <Button
+                    android:id="@+id/btn_retry_conn"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="24dp"
+                    android:text="Sake Gwada Haɗi"
+                    android:backgroundTint="#1877F2"
+                    android:textColor="#FFFFFF" />
+
+                <Button
+                    android:id="@+id/btn_bypass_conn"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Fara a Haka (Offline)"
+                    android:textColor="#1877F2" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- 3. LOGIN & SIGN-UP CONTAINER -->
+    <ScrollView
+        android:id="@+id/scroll_auth"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sada Zumunta"
+                android:textColor="#1877F2"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_auth_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Shiga domin ka haɗu da dangi"
+                android:textColor="#666666"
+                android:textSize="16sp" />
+
+            <!-- Login Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_maxWidth="480dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="3dp"
+                app:strokeWidth="0dp"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:id="@+id/tv_login_err"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#D32F2F"
+                        android:textSize="14sp"
+                        android:visibility="gone"
+                        android:gravity="center" />
+
+                    <EditText
+                        android:id="@+id/et_login_contact"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Lambar Waya ko Imel"
+                        android:inputType="textEmailAddress"
+                        android:background="@android:drawable/edit_text"
+                        android:padding="10dp"
+                        android:layout_marginTop="12dp" />
+
+                    <EditText
+                        android:id="@+id/et_login_password"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Kalmar Sirri"
+                        android:inputType="textPassword"
+                        android:background="@android:drawable/edit_text"
+                        android:padding="10dp"
+                        android:layout_marginTop="12dp" />
+
+                    <Button
+                        android:id="@+id/btn_login_submit"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="24dp"
+                        android:text="Shiga Yanzu 🔑"
+                        android:backgroundTint="#1877F2"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/tv_go_to_signup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="16dp"
+                        android:text="Babu asusu? Buɗe sabon asusu"
+                        android:textColor="#1877F2"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- SignUp Card (Hidden by default) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_signup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_maxWidth="480dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="3dp"
+                app:strokeWidth="0dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:id="@+id/tv_signup_err"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#D32F2F"
+                        android:textSize="14sp"
+                        android:visibility="gone"
+                        android:gravity="center" />
+
+                    <EditText
+                        android:id="@+id/et_signup_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Cikakken Suna"
+                        android:inputType="textPersonName"
+                        android:background="@android:drawable/edit_text"
+                        android:padding="10dp" />
+
+                    <EditText
+                        android:id="@+id/et_signup_contact"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Lambar Waya ko Imel"
+                        android:inputType="textEmailAddress"
+                        android:background="@android:drawable/edit_text"
+                        android:padding="10dp"
+                        android:layout_marginTop="12dp" />
+
+                    <EditText
+                        android:id="@+id/et_signup_age"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Shekaru"
+                        android:inputType="number"
+                        android:background="@android:drawable/edit_text"
+                        android:padding="10dp"
+                        android:layout_marginTop="12dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Zaɓi Jinsi (Gender)"
+                        android:textSize="14sp"
+                        android:layout_marginTop="16dp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rg_gender"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+
+                        <RadioButton
+                            android:id="@+id/rb_male"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Namiji"
+                            android:checked="true" />
+
+                        <RadioButton
+                            android:id="@+id/rb_female"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Mace" />
+                    </RadioGroup>
+
+                    <EditText
+                        android:id="@+id/et_signup_password"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Kalmar Sirri"
+                        android:inputType="textPassword"
+                        android:background="@android:drawable/edit_text"
+                        android:padding="10dp"
+                        android:layout_marginTop="12dp" />
+
+                    <Button
+                        android:id="@+id/btn_signup_submit"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="24dp"
+                        android:text="Buɗe Asusu 🚀"
+                        android:backgroundTint="#1877F2"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/tv_go_to_login"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="16dp"
+                        android:text="Kuna da asusu riga? Shiga asusunka"
+                        android:textColor="#1877F2"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
